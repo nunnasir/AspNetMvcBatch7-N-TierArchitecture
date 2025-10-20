@@ -16,18 +16,14 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
             .IsRequired()
             .HasMaxLength(100);
 
-        builder.Property(s => s.RollNumber)
-            .IsRequired()
-            .HasMaxLength(20);
+        builder.HasOne(s => s.Address)
+            .WithOne(s => s.Student)
+            .HasForeignKey<StudentsAddress>(s => s.StudentId)
+            .IsRequired();
 
-        builder.HasIndex(s => s.RollNumber).IsUnique();
-
-        builder.Property(s => s.Email)
-            .IsRequired()
-            .HasMaxLength(50);
-
-        builder.HasIndex(s => s.Email).IsUnique();
-
-        builder.Property(s => s.IsActive).HasDefaultValue(true);
+        //builder.HasOne(s => s.Address)
+        //    .WithOne(s => s.Student)
+        //    .HasForeignKey<StudentsAddress>("StudentExplicitId")
+        //    .IsRequired();
     }
 }

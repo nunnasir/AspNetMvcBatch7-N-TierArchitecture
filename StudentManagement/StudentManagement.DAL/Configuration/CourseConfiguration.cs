@@ -9,9 +9,9 @@ internal class CourseConfiguration : IEntityTypeConfiguration<Course>
     public void Configure(EntityTypeBuilder<Course> builder)
     {
 
-        builder.ToTable("StudentCourses");
+        builder.ToTable("Courses");
 
-        builder.HasKey(c => c.CourseId);
+        builder.HasKey(c => c.Id);
 
         builder.Property(c => c.Code)
                 .IsRequired()

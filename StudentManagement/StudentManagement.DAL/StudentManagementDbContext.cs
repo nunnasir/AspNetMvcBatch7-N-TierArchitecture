@@ -8,7 +8,8 @@ public class StudentManagementDbContext : DbContext
     public StudentManagementDbContext(DbContextOptions<StudentManagementDbContext> options) : base(options) {}
 
     public DbSet<Student> Students { get; set; }
-    public DbSet<Student> Courses { get; set; }
+    public DbSet<Course> Courses { get; set; }
+    public DbSet<StudentsAddress> StudentAddresses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
