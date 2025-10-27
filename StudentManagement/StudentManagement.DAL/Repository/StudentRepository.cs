@@ -13,7 +13,6 @@ public class StudentRepository
 
     public IEnumerable<Student> GetAll()
     {
-
         var query2 = _context.Students.Include(s => s.Address);
         var queryString2 = query2.ToQueryString();
 

@@ -20,10 +20,5 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
             .WithOne(s => s.Student)
             .HasForeignKey<StudentsAddress>(s => s.StudentId)
             .IsRequired();
-
-        //builder.HasOne(s => s.Address)
-        //    .WithOne(s => s.Student)
-        //    .HasForeignKey<StudentsAddress>("StudentExplicitId")
-        //    .IsRequired();
     }
 }
